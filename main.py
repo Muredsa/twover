@@ -7,7 +7,7 @@ from PySide6.QtCore import Qt, Signal, QObject, QThread
 
 # --- НАСТРОЙКИ ---
 # Укажите название канала (никнейм стримера в нижнем регистре)
-TWITCH_CHANNEL = 'mureesda'
+TWITCH_CHANNEL = 'enzzai'
 
 # Палитра приятных, читаемых цветов для никнеймов
 USER_COLORS = [
@@ -99,14 +99,14 @@ class OverlayWindow(QMainWindow):
         self.setAttribute(Qt.WA_TranslucentBackground)
 
         self.label = QLabel(self)
-        # Сделали фон более прозрачным (rgba(0,0,0,0.3))
+        # Полностью прозрачный фон для окна, стилизация только сообщений
         self.label.setStyleSheet("""
-            background-color: rgba(0, 0, 0, 0.3); 
-            color: #E0E0E0; /* Слегка серый цвет для текста сообщения */
-            font-size: 15px; 
+            background-color: transparent; 
+            color: #E0E0E0;
+            font-size: 18px; 
             font-family: "Arial";
+            font-weight: bold;
             padding: 10px; 
-            border-radius: 5px;
         """)
         self.label.setAlignment(Qt.AlignBottom | Qt.AlignLeft)
         self.label.setWordWrap(True)
@@ -122,8 +122,19 @@ class OverlayWindow(QMainWindow):
         # Экранируем HTML-сущности в сообщении, чтобы избежать конфликтов
         message = message.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
-        # Формируем строку с HTML-разметкой для цвета
-        formatted_line = f"<span style='font-weight:bold; color:{user_color};'>{username}</span>: {message}"
+        # Формируем строку с HTML-разметкой для цвета и фоном для сообщения
+        formatted_line = f"""
+        <div style="
+            background-color: rgba(0, 0, 0, 0.4); 
+            padding: 8px 12px; 
+            margin: 2px 0; 
+            border-radius: 8px; 
+            border-left: 3px solid {user_color};
+        ">
+            <span style="font-weight: bold; color: {user_color}; font-size: 18px;">{username}</span>: 
+            <span style="font-weight: bold; color: #E0E0E0; font-size: 18px;">{message}</span>
+        </div>
+        """
         self.chat_lines.append(formatted_line)
         
         max_lines = 25
@@ -131,7 +142,7 @@ class OverlayWindow(QMainWindow):
             self.chat_lines.pop(0) # Удаляем самое старое сообщение
         
         # Соединяем все строки, используя HTML-тег переноса строки
-        self.label.setText('<br>'.join(self.chat_lines))
+        self.label.setText(''.join(self.chat_lines))
 
 if __name__ == '__main__':
     app = QApplication(sys.argv)
