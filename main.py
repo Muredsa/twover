@@ -7,7 +7,7 @@ from PySide6.QtCore import Qt, Signal, QObject, QThread
 
 # --- НАСТРОЙКИ ---
 # Укажите название канала (никнейм стримера в нижнем регистре)
-TWITCH_CHANNEL = 'enzzai'
+TWITCH_CHANNEL = 'mureesda'
 
 # Палитра приятных, читаемых цветов для никнеймов
 USER_COLORS = [
